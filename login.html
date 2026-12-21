@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | PK Stores</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green: #1b5e20;
+      --green-dark: #0c5216;
+      --yellow: #ffc107;
+      --bg: #f7fbf1;
+      --line: #dce5d6;
+      --ink: #191d17;
+      --muted: #41493e;
+      --chip: #ebf4e4;
+      --error: #b3261e;
+      --success: #1b5e20;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+    h1, h2, h3, .brand-name { font-family: 'Poppins', sans-serif; }
+    button, input, textarea { font-family: inherit; }
+
+    /* Top bar */
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--green); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 1px 1px #0000000d;
+    }
+    .brand-name { color: var(--green); font-weight: 600; font-size: 18px; line-height: 18px; }
+    .brand-sub { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.2px; }
+    .loc-pill {
+      background: var(--chip); color: var(--green-dark);
+      font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px;
+    }
+
+    /* Main auth card */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px;
+    }
+    .auth-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+      width: 100%;
+      max-width: 1024px;
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      overflow: hidden;
+    }
+
+    /* Left brand column */
+    .left {
+      background: var(--green);
+      color: #fff;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .promo-tag {
+      align-self: flex-start;
+      background: var(--yellow); color: #261a00;
+      font-size: 12px; font-weight: 600;
+      padding: 4px 12px; border-radius: 999px;
+    }
+    .photo {
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #c5e1a5 0%, #f1f8e9 45%, #ffe082 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px;
+      border: 1px solid #ffffff33;
+    }
+    .left h2 { font-size: 22px; line-height: 30px; font-weight: 600; }
+    .left .lede { font-size: 14px; line-height: 20px; color: #ffffffe6; margin-top: 8px; }
+    .perks {
+      list-style: none;
+      border-top: 1px solid #ffffff33;
+      padding-top: 17px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .perks li { display: flex; gap: 12px; align-items: center; font-size: 14px; }
+    .perks span.ico { color: var(--yellow); width: 18px; text-align: center; }
+
+    /* Right form column */
+    .right {
+      padding: 56px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .right h1 { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.25px; }
+    .intro { font-size: 14px; line-height: 20px; color: var(--muted); }
+
+    .tabs {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 5px;
+      display: flex;
+    }
+    .tab {
+      flex: 1;
+      border: none; background: transparent;
+      padding: 10px 0;
+      border-radius: 6px;
+      font-weight: 600; font-size: 14px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--green); color: #fff;
+      box-shadow: 0 1px 1px #0000000d;
+    }
+
+    form { display: flex; flex-direction: column; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 14px; font-weight: 600; letter-spacing: 0.1px; }
+    .input-wrap { position: relative; }
+    .input-icon {
+      position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); font-size: 18px; pointer-events: none;
+    }
+    .input-wrap input {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 45px;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-wrap input.no-right { padding-right: 17px; }
+    .input-wrap input::placeholder { color: var(--muted); opacity: 0.85; }
+    .input-wrap input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.15);
+    }
+    .toggle-pw {
+      position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer;
+      font-size: 18px; color: var(--muted); padding: 4px;
+    }
+
+    .row-between {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px;
+      font-size: 14px;
+    }
+    .remember { display: flex; gap: 8px; align-items: center; color: var(--muted); cursor: pointer; }
+    .remember input { width: 16px; height: 16px; accent-color: var(--green); }
+    .link-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--green); font-weight: 600; font-size: 14px;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    .btn-primary {
+      background: var(--green); color: #fff;
+      border: none; border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 14px; font-weight: 600; letter-spacing: 0.1px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      box-shadow: 0 1px 1px #0000000d;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .msg {
+      font-size: 14px; line-height: 20px;
+      min-height: 20px; text-align: center;
+    }
+    .msg.error { color: var(--error); }
+    .msg.success { color: var(--success); }
+
+    .switch-line {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+
+    footer.site-footer {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding: 17px 24px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-size: 14px; color: var(--muted);
+    }
+    footer.site-footer strong { color: var(--green); font-weight: 600; letter-spacing: 0.1px; }
+
+    @media (max-width: 820px) {
+      .auth-card { grid-template-columns: 1fr; }
+      .left { display: none; }
+      .right { padding: 32px 24px; }
+      .right h1 { font-size: 26px; line-height: 34px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🏪</div>
+      <div>
+        <div class="brand-name">PK STORES</div>
+        <div class="brand-sub">PK Supermarket · Cuddalore</div>
+      </div>
+    </div>
+    <div class="loc-pill">📍 Paripoornanatham, Cuddalore – 608702</div>
+  </header>
+
+  <main>
+    <div class="auth-card">
+
+      <!-- Left: brand & visual -->
+      <section class="left">
+        <span class="promo-tag">Your Everyday Needs, Just a Click Away!</span>
+        <div class="photo" aria-hidden="true">🛒</div>
+        <div>
+          <h2>Neighbourhood<br />Freshness &amp; Bulk Savings</h2>
+          <p class="lede">Serving families and bulk buyers across Paripoornanatham and Cuddalore with transparent stock updates and doorstep Cash on Delivery.</p>
+        </div>
+        <ul class="perks">
+          <li><span class="ico">📦</span> Check real-time product stock &amp; prices</li>
+          <li><span class="ico">💵</span> Easy bulk orders with Cash on Delivery (COD)</li>
+          <li><span class="ico">🚚</span> Track every stage of your grocery delivery</li>
+        </ul>
+      </section>
+
+      <!-- Right: auth form -->
+      <section class="right">
+        <div>
+          <h1>Welcome to PK Stores!</h1>
+          <p class="intro">Your everyday grocery shopping starts here. Sign in or create an account to explore our products and enjoy a convenient shopping experience.</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-mode="login" role="tab" aria-selected="true">Login</button>
+          <button type="button" class="tab" data-mode="create" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <form id="authForm" novalidate>
+          <div class="field">
+            <label for="mobile">Mobile Number</label>
+            <div class="input-wrap">
+              <span class="input-icon">📱</span>
+              <input type="tel" id="mobile" inputmode="numeric" maxlength="10" placeholder="Enter 10-digit mobile number" autocomplete="tel" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required />
+              <button type="button" class="toggle-pw" id="togglePw" aria-label="Show password">👁</button>
+            </div>
+          </div>
+
+          <div class="row-between" id="loginExtras">
+            <label class="remember">
+              <input type="checkbox" id="remember" />
+              Remember Me
+            </label>
+            <button type="button" class="link-btn" id="forgotBtn">Forgot Password?</button>
+          </div>
+
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <span id="submitLabel">Login</span>
+          </button>
+
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="switch-line" id="switchLine">
+          New to PK Stores?
+          <button type="button" class="link-btn" id="switchBtn">Create an account</button>
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 PK Stores. All Rights Reserved.</span>
+    <span>Need help? Call <strong>9876543210</strong></span>
+  </footer>
+
+  <script>
+  // ============================================================
+  // Apps Script web app URL (accounts)
+  // ============================================================
+  const API_URL = "https://script.google.com/macros/s/AKfycbyh-z5b2did0VwkiITeCSvYdr0TEeTRfQOAgZwtNPlhg-YCWifY002IHgvU80PPGTBM/exec";
+
+  const SESSION_KEY = "pkstores_session";
+  const REMEMBER_KEY = "pkstores_remember_mobile";
+  const HOME_PAGE = "home.html";
+
+  // JSONP call to Apps Script. A <script> tag is used because
+  // the page may be opened from file://, where fetch cannot read responses.
+  function callApi(params) {
+    return new Promise(function (resolve, reject) {
+      const cbName = "pkCb_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+      const qs = new URLSearchParams(Object.assign({}, params, { callback: cbName }));
+      const script = document.createElement("script");
+
+      const timer = setTimeout(function () {
+        cleanup();
+        reject(new Error("timeout"));
+      }, 15000);
+
+      function cleanup() {
+        clearTimeout(timer);
+        delete window[cbName];
+        script.remove();
+      }
+
+      window[cbName] = function (data) {
+        cleanup();
+        resolve(data);
+      };
+      script.onerror = function () {
+        cleanup();
+        reject(new Error("network"));
+      };
+      script.src = API_URL + "?" + qs.toString();
+      document.body.appendChild(script);
+    });
+  }
+
+  // ============================================================
+  // UI
+  // ============================================================
+  const form = document.getElementById("authForm");
+  const mobileInput = document.getElementById("mobile");
+  const passwordInput = document.getElementById("password");
+  const submitBtn = document.getElementById("submitBtn");
+  const submitLabel = document.getElementById("submitLabel");
+  const msgEl = document.getElementById("msg");
+  const rememberBox = document.getElementById("remember");
+  const loginExtras = document.getElementById("loginExtras");
+  const switchLine = document.getElementById("switchLine");
+  const switchBtn = document.getElementById("switchBtn");
+  let mode = "login";
+
+  const remembered = localStorage.getItem(REMEMBER_KEY);
+  if (remembered) {
+    mobileInput.value = remembered;
+    rememberBox.checked = true;
+  }
+
+  mobileInput.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "").slice(0, 10);
+  });
+
+  document.getElementById("togglePw").addEventListener("click", function () {
+    const show = passwordInput.type === "password";
+    passwordInput.type = show ? "text" : "password";
+    this.setAttribute("aria-label", show ? "Hide password" : "Show password");
+  });
+
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () { setMode(this.dataset.mode); });
+  });
+  switchBtn.addEventListener("click", function () {
+    setMode(mode === "login" ? "create" : "login");
+  });
+
+  function setMode(newMode) {
+    mode = newMode;
+    document.querySelectorAll(".tab").forEach(function (t) {
+      const active = t.dataset.mode === mode;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    const isLogin = mode === "login";
+    submitLabel.textContent = isLogin ? "Login" : "Create Account";
+    loginExtras.style.display = isLogin ? "flex" : "none";
+    switchLine.firstChild.textContent = isLogin ? "New to PK Stores? " : "Already have an account? ";
+    switchBtn.textContent = isLogin ? "Create an account" : "Login";
+    showMessage("", "");
+  }
+
+  function showMessage(text, type) {
+    msgEl.textContent = text;
+    msgEl.className = "msg " + (type || "");
+  }
+
+  document.getElementById("forgotBtn").addEventListener("click", function () {
+    showMessage("Please contact the store at 9876543210 to reset your password.", "");
+  });
+
+  // ============================================================
+  // Submit
+  // ============================================================
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    showMessage("", "");
+
+    const mobile = mobileInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
+      showMessage("Please enter a valid 10-digit mobile number.", "error");
+      mobileInput.focus();
+      return;
+    }
+    if (password.length < 6) {
+      showMessage("Password must be at least 6 characters.", "error");
+      passwordInput.focus();
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitLabel.textContent = "Please wait...";
+
+    try {
+      const res = await callApi({ action: "auth", mode: mode, mobile: mobile, password: password });
+      handleResult(res, mobile);
+    } catch (err) {
+      showMessage("Could not reach the server. Check your internet connection and try again.", "error");
+    } finally {
+      submitBtn.disabled = false;
+      submitLabel.textContent = mode === "login" ? "Login" : "Create Account";
+    }
+  });
+
+  function handleResult(res, mobile) {
+    if (res && res.success) {
+      const created = res.status === "created";
+      const text = created
+        ? "Account created successfully. Redirecting..."
+        : "Login successful. Redirecting...";
+      finishLogin(mobile, text);
+      return;
+    }
+
+    const errors = {
+      exists: "An account already exists for this number. Please login.",
+      wrong_password: "Incorrect password. Please try again.",
+      invalid_mobile: "Please enter a valid 10-digit mobile number.",
+      invalid_password: "Password must be at least 6 characters.",
+      server_error: "Something went wrong on the server. Please try again."
+    };
+    showMessage(errors[res && res.error] || "Something went wrong. Please try again.", "error");
+    if (res && res.error === "wrong_password") passwordInput.select();
+  }
+
+  function finishLogin(mobile, text) {
+    if (rememberBox.checked) {
+      localStorage.setItem(REMEMBER_KEY, mobile);
+    } else {
+      localStorage.removeItem(REMEMBER_KEY);
+    }
+    sessionStorage.setItem(SESSION_KEY, mobile);
+    showMessage(text, "success");
+    setTimeout(function () { window.location.href = HOME_PAGE; }, 600);
+  }
+  </script>
+</body>
+</html>
