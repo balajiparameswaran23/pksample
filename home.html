@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PK Stores | Home</title>
+  <script>
+    // Route guard: only logged-in users can see this page
+    if (!sessionStorage.getItem("pkstores_session")) {
+      window.location.replace("index.html");
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green: #1b5e20;
+      --green-dark: #0c5216;
+      --green-chip: #ebf4e4;
+      --yellow: #ffc107;
+      --bg: #f7fbf1;
+      --line: #dce5d6;
+      --ink: #191d17;
+      --muted: #41493e;
+      --amber-bg: #fff3cd;
+      --amber-text: #7a5800;
+      --error: #b3261e;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #fff;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 56px 0; }
+    section.tinted { background: var(--bg); }
+    .section-head { margin-bottom: 24px; }
+    .section-head h2 { font-size: 30px; line-height: 38px; font-weight: 600; letter-spacing: -0.5px; }
+    .section-head p { font-size: 15px; color: var(--muted); margin-top: 6px; max-width: 680px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: 999px; padding: 12px 26px;
+      font-size: 14px; font-weight: 600; border: 1px solid transparent;
+      cursor: pointer; white-space: nowrap; transition: opacity .2s;
+    }
+    .btn:hover { opacity: .9; }
+    .btn-green { background: var(--green); color: #fff; box-shadow: 0 1px 1px #0000000d; }
+    .btn-outline { background: #fff; color: var(--ink); border-color: var(--line); }
+    .btn-small { padding: 8px 16px; font-size: 13px; }
+    .btn-block { width: 100%; padding: 13px 24px; border-radius: 12px; }
+
+    /* ---------- Top navigation ---------- */
+    .topnav {
+      position: sticky; top: 0; z-index: 50;
+      background: #fff; border-bottom: 1px solid var(--line);
+    }
+    .topnav .container {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px;
+    }
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--green); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+      box-shadow: 0 1px 1px #0000000d;
+    }
+    .brand-name { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 18px; color: var(--green); line-height: 18px; }
+    .brand-sub { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .2px; }
+    .navlinks { display: flex; gap: 4px; flex-wrap: wrap; }
+    .navlinks a {
+      padding: 8px 12px; border-radius: 8px;
+      font-size: 14px; font-weight: 600; color: var(--muted);
+    }
+    .navlinks a:hover { background: var(--green-chip); color: var(--green); }
+    .logout {
+      background: none; border: 1px solid var(--line); border-radius: 999px;
+      padding: 8px 16px; font-size: 14px; font-weight: 600; color: var(--green);
+      cursor: pointer;
+    }
+    .logout:hover { background: var(--green-chip); }
+
+    /* ---------- Hero ---------- */
+    .hero { background: #fff; padding: 56px 0 40px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; align-items: center;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--yellow); color: #261a00;
+      font-size: 12px; font-weight: 600; letter-spacing: .2px;
+      padding: 4px 14px; border-radius: 999px;
+    }
+    .hero h1 { font-size: 44px; line-height: 52px; font-weight: 600; letter-spacing: -0.8px; margin: 16px 0 12px; }
+    .hero p.lede { font-size: 16px; color: var(--muted); max-width: 560px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .hero-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .stat-card {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 16px;
+      padding: 20px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .stat-card .ico { font-size: 22px; }
+    .stat-card h3 { font-size: 18px; font-weight: 600; color: var(--green-dark); }
+    .stat-card p { font-size: 13px; color: var(--muted); }
+    .stat-card.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 16px; }
+    .stat-card.wide .text { flex: 1; }
+
+    /* ---------- Products ---------- */
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+    .chip {
+      border: 1px solid var(--line); background: #fff; color: var(--muted);
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--green); border-color: var(--green); color: #fff; }
+    .product-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px;
+    }
+    .pcard {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .pimg {
+      height: 150px; background: linear-gradient(135deg, #eff6e8, #dcedc8);
+      display: flex; align-items: center; justify-content: center; font-size: 56px; position: relative;
+    }
+    .status {
+      position: absolute; top: 12px; right: 12px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      background: var(--green-chip); color: var(--green-dark);
+    }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    .status.limited { background: var(--amber-bg); color: var(--amber-text); }
+    .status.limited::before { background: #f9a825; }
+    .pbody { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .pcat { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+    .pname { font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 600; line-height: 24px; }
+    .pdesc { font-size: 13px; color: var(--muted); flex: 1; }
+    .pfoot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+    .price { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 18px; color: var(--green-dark); }
+
+    /* ---------- Bulk orders ---------- */
+    .two-col { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: start; }
+    .bulk-info h2 { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -0.5px; margin: 14px 0 10px; }
+    .bulk-info p { color: var(--muted); font-size: 15px; }
+    .why-box { margin-top: 20px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .why-box h3 { font-size: 17px; font-weight: 600; margin-bottom: 12px; }
+    .why-box ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--muted); }
+    .why-box li { display: flex; gap: 10px; }
+    .why-box li::before { content: "✓"; color: var(--green); font-weight: 700; }
+    .form-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 24px;
+      box-shadow: 0 4px 6px -1px #0000001a, 0 2px 4px -2px #0000001a;
+      padding: 32px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 14px; font-weight: 600; }
+    .field input, .field select, .field textarea {
+      width: 100%; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 16px; font-size: 14px; color: var(--ink); outline: none;
+    }
+    .field textarea { resize: vertical; min-height: 80px; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--green); box-shadow: 0 0 0 3px rgba(27, 94, 32, .15);
+    }
+    .cod-note {
+      grid-column: 1 / -1;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+      font-size: 14px; color: var(--muted);
+    }
+    .badge { background: var(--yellow); color: #261a00; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+    .form-msg { font-size: 14px; min-height: 20px; margin-top: 12px; text-align: center; }
+    .form-msg.error { color: var(--error); }
+    .form-msg.success { color: var(--green); }
+
+    /* ---------- Tracking ---------- */
+    .track-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .track-row input {
+      flex: 1; min-width: 220px; background: #fff; border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 16px; font-size: 14px; outline: none;
+    }
+    .track-row input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(27, 94, 32, .15); }
+    .quick { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--muted); align-items: center; }
+    .quick button {
+      background: #fff; border: 1px solid var(--line); border-radius: 999px;
+      padding: 4px 12px; font-size: 12px; font-weight: 600; color: var(--green); cursor: pointer;
+    }
+    .timeline-card {
+      margin-top: 24px; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px;
+    }
+    .timeline-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .timeline-head small { color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+    .timeline-head h3 { font-size: 22px; font-weight: 600; }
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; position: relative; }
+    .step .dot {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--line);
+      display: flex; align-items: center; justify-content: center; font-size: 18px; z-index: 1;
+    }
+    .step.done .dot { background: var(--green); border-color: var(--green); color: #fff; }
+    .step.current .dot { border-color: var(--yellow); background: var(--amber-bg); }
+    .step .label { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .step.done .label, .step.current .label { color: var(--ink); }
+    .step:not(:last-child)::after {
+      content: ""; position: absolute; top: 20px; left: 50%; width: 100%; height: 2px; background: var(--line);
+    }
+    .step.done:not(:last-child)::after { background: var(--green); }
+    .not-found { text-align: center; color: var(--error); font-size: 14px; padding: 16px 0; }
+
+    /* ---------- Reviews ---------- */
+    .reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .review-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .review {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .review p { font-size: 14px; color: var(--ink); }
+    .review-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .review-head strong { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 600; display: block; }
+    .review-head small { font-size: 12px; color: var(--muted); }
+    .verified { background: var(--green-chip); color: var(--green-dark); font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
+    .stars-input { display: flex; gap: 4px; margin-top: 4px; }
+    .stars-input button {
+      background: none; border: none; font-size: 26px; color: #c1c6d4; cursor: pointer; line-height: 1;
+    }
+    .stars-input button.on { color: var(--yellow); }
+
+    /* ---------- FAQ ---------- */
+    .faq-list { max-width: 768px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
+    .faq-item summary {
+      list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 15px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item .chev { transition: transform .2s; font-size: 18px; color: var(--green); }
+    .faq-item[open] .chev { transform: rotate(180deg); }
+    .faq-item p { margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+    /* ---------- Contact ---------- */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: stretch; }
+    .contact-info .eyebrow { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+    .contact-info h2 { font-size: 30px; line-height: 38px; font-weight: 600; margin: 8px 0 20px; }
+    .contact-card { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .contact-row { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--muted); }
+    .contact-row strong { display: block; color: var(--ink); font-size: 15px; font-weight: 600; }
+    .contact-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .contact-info .closing { margin-top: 16px; font-size: 14px; color: var(--muted); }
+    .map { border: 1px solid var(--line); border-radius: 24px; overflow: hidden; min-height: 340px; }
+    .map iframe { width: 100%; height: 100%; min-height: 340px; border: 0; }
+
+    /* ---------- Footer ---------- */
+    footer.site-footer { background: #fff; border-top: 1px solid var(--line); }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 32px; padding: 40px 0; }
+    .footer-grid h3 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+    .footer-grid p, .footer-grid li { font-size: 14px; color: var(--muted); }
+    .footer-grid ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+    .footer-grid ul a:hover { color: var(--green); }
+    .copyright { border-top: 1px solid var(--line); padding: 16px 0; font-size: 14px; color: var(--muted); }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(120px);
+      background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 12px;
+      font-size: 14px; box-shadow: 0 8px 20px #0000003a; transition: transform .3s ease; z-index: 100;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1024px) {
+      .hero-grid, .two-col, .contact-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 40px 0; }
+      .hero h1 { font-size: 32px; line-height: 40px; }
+      .section-head h2, .bulk-info h2, .contact-info h2 { font-size: 24px; line-height: 32px; }
+      .form-grid, .review-list { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; gap: 16px; }
+      .step { flex-direction: row; text-align: left; }
+      .step:not(:last-child)::after { display: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 20px; }
+      .navlinks { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top navigation -->
+  <header class="topnav">
+    <div class="container">
+      <a class="brand" href="#home">
+        <div class="logo">🏪</div>
+        <div>
+          <div class="brand-name">PK STORES</div>
+          <div class="brand-sub">PK Supermarket · Cuddalore</div>
+        </div>
+      </a>
+      <nav class="navlinks">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#bulk">Bulk Orders</a>
+        <a href="#track">Track Order</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+      <button class="logout" id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">🛒 Your Everyday Needs, Just a Click Away!</span>
+          <h1>Hello, Welcome to PK Stores!</h1>
+          <p class="lede">Browse fresh groceries, place bulk orders with Cash on Delivery, and track your deliveries, all in one place.</p>
+          <div class="hero-actions">
+            <a class="btn btn-green" href="#products">Browse Products →</a>
+            <a class="btn btn-outline" href="#track">Track Your Order</a>
+            <a class="btn btn-outline" href="#bulk">Bulk Orders</a>
+          </div>
+        </div>
+        <div class="hero-cards">
+          <div class="stat-card">
+            <div class="ico">🧺</div>
+            <h3>8 Categories</h3>
+            <p>Daily staples to personal care</p>
+          </div>
+          <div class="stat-card">
+            <div class="ico">💵</div>
+            <h3>COD Only</h3>
+            <p>Pay cash when bulk orders arrive</p>
+          </div>
+          <div class="stat-card wide">
+            <div class="ico">🚚</div>
+            <div class="text">
+              <h3>Doorstep Delivery</h3>
+              <p>Serving Paripoornanatham &amp; Cuddalore. Bulk Savings Available.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="tinted" id="products">
+      <div class="container">
+        <div class="section-head">
+          <h2>Our Products</h2>
+          <p>Fresh stock, daily staples and household essentials from your neighbourhood store.</p>
+        </div>
+        <div class="chips" id="catChips"></div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Bulk orders -->
+    <section id="bulk">
+      <div class="container two-col">
+        <div class="bulk-info">
+          <span class="pill">📦 Bulk Orders · COD Only</span>
+          <h2>Order in Bulk, Save More!</h2>
+          <p>Planning to buy groceries in larger quantities? PK Stores makes bulk shopping easier. Explore our bulk-order deals and send us your requirements to get the best available offers.</p>
+          <div class="why-box">
+            <h3>Why Bulk Shop with PK Stores?</h3>
+            <ul>
+              <li>Competitive pricing on staples and oils</li>
+              <li>Cash on Delivery for every bulk order</li>
+              <li>Custom pack sizes on request</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="bulkForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="bulkProduct">Product Selection</label>
+                <select id="bulkProduct" required></select>
+              </div>
+              <div class="field">
+                <label for="bulkQty">Required Quantity</label>
+                <input type="text" id="bulkQty" placeholder="e.g., 4 Sacks / 20 kg" required />
+              </div>
+              <div class="field">
+                <label for="bulkName">Customer Name</label>
+                <input type="text" id="bulkName" placeholder="Your full name" required />
+              </div>
+              <div class="field">
+                <label for="bulkMobile">Mobile Number</label>
+                <input type="tel" id="bulkMobile" inputmode="numeric" maxlength="10" placeholder="9876543210" required />
+              </div>
+              <div class="field full">
+                <label for="bulkAddress">Delivery Address</label>
+                <input type="text" id="bulkAddress" placeholder="House/Street, Paripoornanatham, Cuddalore – 608702" required />
+              </div>
+              <div class="field full">
+                <label for="bulkNotes">Additional Requirements</label>
+                <textarea id="bulkNotes" placeholder="Preferred delivery time, custom pack sizes, or extra items..."></textarea>
+              </div>
+              <div class="cod-note">
+                <span>💵 <strong>Cash on Delivery only.</strong> Pay when your bulk order arrives.</span>
+                <span class="badge">COD ONLY</span>
+              </div>
+              <div class="field full">
+                <button type="submit" class="btn btn-green btn-block">Submit Bulk Request</button>
+              </div>
+            </div>
+            <p class="form-msg" id="bulkMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order tracking -->
+    <section class="tinted" id="track">
+      <div class="container">
+        <div class="section-head">
+          <h2>Track Your Order</h2>
+          <p>Waiting for your groceries? Stay updated on your order status. Enter your order ID to know where your order stands.</p>
+        </div>
+        <form class="track-row" id="trackForm">
+          <input type="text" id="orderId" placeholder="Enter order ID, e.g., PK-2026-1042" autocomplete="off" />
+          <button type="submit" class="btn btn-green">Track Order</button>
+        </form>
+        <div class="quick">
+          Try:
+          <button type="button" data-id="PK-2026-1042">PK-2026-1042</button>
+          <button type="button" data-id="PK-2026-1041">PK-2026-1041</button>
+          <button type="button" data-id="PK-2026-1040">PK-2026-1040</button>
+        </div>
+        <div id="trackResult"></div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <h2>Your Feedback Makes Us Better!</h2>
+          <p>We love hearing from our customers. Share your shopping experience and help us serve you better every day.</p>
+        </div>
+        <div class="reviews-grid">
+          <div class="review-list" id="reviewList"></div>
+
+          <div class="form-card">
+            <form id="reviewForm" novalidate>
+              <h3 style="font-size:18px;font-weight:600;margin-bottom:16px;">Share Your Experience</h3>
+              <div class="field" style="margin-bottom:16px">
+                <label for="reviewName">Customer Name</label>
+                <input type="text" id="reviewName" placeholder="Enter your name" required style="width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px;outline:none" />
+              </div>
+              <div class="field" style="margin-bottom:16px">
+                <label>Star Rating (1–5)</label>
+                <div class="stars-input" id="starInput" role="radiogroup" aria-label="Star rating"></div>
+              </div>
+              <div class="field" style="margin-bottom:16px">
+                <label for="reviewText">Write Your Review</label>
+                <textarea id="reviewText" placeholder="Tell us what you liked about shopping at PK Stores..." style="width:100%;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:14px;min-height:96px;resize:vertical;outline:none"></textarea>
+              </div>
+              <button type="submit" class="btn btn-green btn-block">Submit Review</button>
+              <p class="form-msg" id="reviewMsg" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="tinted" id="faqs">
+      <div class="container">
+        <div class="section-head" style="text-align:center">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Who is this service for? <span class="chev">▾</span></summary>
+            <p>Anyone who wants fresh groceries delivered in Paripoornanatham and Cuddalore, from households to bulk buyers.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is Cash on Delivery available? <span class="chev">▾</span></summary>
+            <p>Yes. All orders, including bulk orders, are paid in cash on delivery.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do bulk orders work? <span class="chev">▾</span></summary>
+            <p>Send your product, quantity and address using the Bulk Orders form. We will confirm availability and pricing with you.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How can I track my order? <span class="chev">▾</span></summary>
+            <p>Enter your order ID in the Track Your Order section to see its current stage.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can I request custom pack sizes? <span class="chev">▾</span></summary>
+            <p>Yes. Mention your preferred pack size in Additional Requirements on the bulk order form.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I check if a product is in stock? <span class="chev">▾</span></summary>
+            <p>Each product card shows its stock status. Items marked Limited Stock may sell out quickly.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need an account to order? <span class="chev">▾</span></summary>
+            <p>Yes. Log in with your mobile number. If you are new, your account is created automatically.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div class="eyebrow">Your Trusted Neighbourhood Supermarket.</div>
+          <h2>Visit PK Stores!</h2>
+          <div class="contact-card">
+            <div class="contact-row">
+              <span>📍</span>
+              <div>
+                <strong>Store Address</strong>
+                PK Supermarket, Paripoornanatham, Cuddalore, Tamil Nadu – 608702
+              </div>
+            </div>
+            <div class="contact-row">
+              <span>📞</span>
+              <div>
+                <strong>Phone</strong>
+                9876543210
+              </div>
+            </div>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-green" href="tel:9876543210">📞 Call Store</a>
+            <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=PK+Supermarket+Paripoornanatham+Cuddalore" target="_blank" rel="noopener">📍 Get Directions</a>
+          </div>
+          <p class="closing">Need groceries for your home or planning a bulk purchase? We're always happy to help. Visit PK Stores and make your everyday shopping easier!</p>
+        </div>
+        <div class="map">
+          <iframe
+            title="PK Stores location map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=PK+Supermarket+Paripoornanatham+Cuddalore&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:12px">
+          <div class="logo">🏪</div>
+          <div class="brand-name">PK STORES</div>
+        </div>
+        <p>Your Everyday Needs, Just a Click Away! Serving Paripoornanatham and Cuddalore with fresh groceries and easy COD bulk orders.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#bulk">Bulk Orders</a></li>
+          <li><a href="#track">Track Order</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faqs">FAQs</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Store Contact</h3>
+        <p>PK Supermarket, Paripoornanatham, Cuddalore, Tamil Nadu – 608702</p>
+        <p style="margin-top:8px">Phone: 9876543210</p>
+      </div>
+    </div>
+    <div class="container copyright">© 2026 PK Stores. All Rights Reserved.</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // ============================================================
+    // Data (replace with API calls when you have a backend)
+    // ============================================================
+    const PRODUCTS = [
+      { id: 1, cat: "Rice & Grains", name: "Ponni Boiled Rice (5 kg)", desc: "Aged, aromatic Tamil Nadu Ponni rice ideal for everyday meals.", price: 420, status: "In Stock", emoji: "🍚" },
+      { id: 2, cat: "Pulses & Dals", name: "Unpolished Toor Dal (1 kg)", desc: "Rich, quick-cooking golden toor dal for sambar and daily dals.", price: 165, status: "In Stock", emoji: "🫘" },
+      { id: 3, cat: "Cooking Oils", name: "Cold-Pressed Gingelly Oil (1 L)", desc: "Traditional chekku-pressed sesame oil with natural aroma.", price: 310, status: "In Stock", emoji: "🫒" },
+      { id: 4, cat: "Spices & Masalas", name: "Sambar & Kulambu Masala (500 g)", desc: "Freshly roasted and ground Cuddalore-style spice blend.", price: 145, status: "In Stock", emoji: "🌶️" },
+      { id: 5, cat: "Snacks & Beverages", name: "Madras Filter Coffee Powder (500 g)", desc: "80:20 roasted Arabica & chicory blend for rich morning decoction.", price: 280, status: "Limited Stock", emoji: "☕" },
+      { id: 6, cat: "Dairy Products", name: "Pure Farm Cow Ghee (500 ml)", desc: "Granular, aromatic cow ghee alongside daily fresh milk & curd.", price: 395, status: "In Stock", emoji: "🧈" },
+      { id: 7, cat: "Household Essentials", name: "Fresh Linen Laundry Liquid (2 L)", desc: "Gentle, tough-on-stains detergent for bucket & machine wash.", price: 260, status: "In Stock", emoji: "🧴" },
+      { id: 8, cat: "Personal Care", name: "Sandalwood & Coconut Care Set", desc: "Pack of 4 herbal bathing soaps with pure coconut hair oil.", price: 320, status: "Limited Stock", emoji: "🧼" }
+    ];
+
+    const CATEGORIES = ["All", "Rice & Grains", "Pulses & Dals", "Cooking Oils", "Spices & Masalas", "Snacks & Beverages", "Dairy Products", "Household Essentials", "Personal Care"];
+
+    const STAGES = ["Order Placed", "Packed", "Dispatched", "Out for Delivery", "Delivered"];
+    const STAGE_ICONS = ["📝", "📦", "🚚", "🛵", "✅"];
+
+    // Demo order tracking data. Replace with a backend lookup.
+    const ORDERS = {
+      "PK-2026-1042": { stage: 2, date: "21 Dec 2026" },
+      "PK-2026-1041": { stage: 4, date: "20 Dec 2026" },
+      "PK-2026-1040": { stage: 0, date: "19 Dec 2026" }
+    };
+
+    const REVIEWS = [
+      { name: "Verified Customer", meta: "Paripoornanatham", text: "Fresh Ponni rice and quick bulk delivery for our family function. Cash on delivery made it effortless." },
+      { name: "Verified Customer", meta: "Cuddalore", text: "Checking stock availability before visiting saves so much time. Friendly staff and fair prices!" },
+      { name: "Verified Customer", meta: "Paripoornanatham", text: "Ordered 15 L gingelly oil and toor dal in bulk. Order tracking kept me updated at every step." }
+    ];
+
+    // ============================================================
+    // Helpers
+    // ============================================================
+    const $ = (id) => document.getElementById(id);
+    const session = sessionStorage.getItem("pkstores_session") || "";
+
+    function toast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function setMsg(el, text, type) {
+      el.textContent = text;
+      el.className = "form-msg " + (type || "");
+    }
+
+    // ============================================================
+    // Products
+    // ============================================================
+    let activeCat = "All";
+
+    function renderChips() {
+      $("catChips").innerHTML = CATEGORIES.map((c) =>
+        `<button type="button" class="chip ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
+      ).join("");
+    }
+
+    function renderProducts() {
+      const list = activeCat === "All" ? PRODUCTS : PRODUCTS.filter((p) => p.cat === activeCat);
+      $("productGrid").innerHTML = list.map((p) => `
+        <article class="pcard">
+          <div class="pimg">
+            <span>${p.emoji}</span>
+            <span class="status ${p.status === "Limited Stock" ? "limited" : ""}">${p.status}</span>
+          </div>
+          <div class="pbody">
+            <span class="pcat">${p.cat}</span>
+            <h3 class="pname">${p.name}</h3>
+            <p class="pdesc">${p.desc}</p>
+            <div class="pfoot">
+              <span class="price">₹${p.price}</span>
+              <button class="btn btn-green btn-small" data-add="${p.id}">Add to Cart</button>
+            </div>
+          </div>
+        </article>`).join("");
+    }
+
+    $("catChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      renderChips();
+      renderProducts();
+    });
+
+    $("productGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-add]");
+      if (!btn) return;
+      const p = PRODUCTS.find((x) => x.id === Number(btn.dataset.add));
+      toast("Added to cart: " + p.name);
+    });
+
+    // Populate the bulk-order product dropdown
+    $("bulkProduct").innerHTML = PRODUCTS.map((p) => `<option value="${p.id}">${p.name}</option>`).join("");
+
+    // ============================================================
+    // Bulk order form
+    // ============================================================
+    $("bulkMobile").value = /^[6-9]\d{9}$/.test(session) ? session : "";
+    $("bulkMobile").addEventListener("input", function () {
+      this.value = this.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    $("bulkForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const qty = $("bulkQty").value.trim();
+      const name = $("bulkName").value.trim();
+      const mobile = $("bulkMobile").value.trim();
+      const address = $("bulkAddress").value.trim();
+      const msg = $("bulkMsg");
+
+      if (!qty || !name || !address) {
+        return setMsg(msg, "Please fill in quantity, name and delivery address.", "error");
+      }
+      if (!/^[6-9]\d{9}$/.test(mobile)) {
+        return setMsg(msg, "Please enter a valid 10-digit mobile number.", "error");
+      }
+
+      // Save request locally (replace with backend/API call)
+      const requests = JSON.parse(localStorage.getItem("pkstores_bulk") || "[]");
+      requests.push({
+        product: PRODUCTS.find((p) => p.id === Number($("bulkProduct").value)).name,
+        quantity: qty, name, mobile, address,
+        notes: $("bulkNotes").value.trim(),
+        createdAt: new Date().toISOString()
+      });
+      localStorage.setItem("pkstores_bulk", JSON.stringify(requests));
+
+      setMsg(msg, "Thanks! Your bulk request has been received. We will contact you shortly.", "success");
+      e.target.reset();
+      $("bulkMobile").value = /^[6-9]\d{9}$/.test(session) ? session : "";
+    });
+
+    // ============================================================
+    // Order tracking
+    // ============================================================
+    function renderTimeline(id) {
+      const order = ORDERS[id.toUpperCase()];
+      if (!order) {
+        $("trackResult").innerHTML = `<p class="not-found">No order found for "${id}". Please check the order ID.</p>`;
+        return;
+      }
+      const steps = STAGES.map((label, i) => {
+        const cls = i < order.stage ? "done" : i === order.stage ? "current done" : "";
+        return `<div class="step ${cls}">
+          <div class="dot">${i <= order.stage ? STAGE_ICONS[i] : "○"}</div>
+          <div class="label">${label}</div>
+        </div>`;
+      }).join("");
+      $("trackResult").innerHTML = `
+        <div class="timeline-card">
+          <div class="timeline-head">
+            <div>
+              <small>Order ID</small>
+              <h3>${id.toUpperCase()}</h3>
+            </div>
+            <span class="badge">${STAGES[order.stage]}</span>
+          </div>
+          <div class="steps">${steps}</div>
+        </div>`;
+    }
+
+    $("trackForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = $("orderId").value.trim();
+      if (!id) return toast("Please enter an order ID.");
+      renderTimeline(id);
+    });
+
+    document.querySelector(".quick").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-id]");
+      if (!btn) return;
+      $("orderId").value = btn.dataset.id;
+      renderTimeline(btn.dataset.id);
+    });
+
+    // ============================================================
+    // Reviews
+    // ============================================================
+    function renderReviews() {
+      const saved = JSON.parse(localStorage.getItem("pkstores_reviews") || "[]");
+      const all = saved.concat(REVIEWS);
+      $("reviewList").innerHTML = all.slice(0, 4).map((r) => `
+        <div class="review">
+          <p>"${r.text}"</p>
+          <div class="review-head">
+            <div><strong>${r.name}</strong><small>${r.meta}</small></div>
+            <span class="verified">Verified</span>
+          </div>
+        </div>`).join("");
+    }
+
+    let selectedStars = 0;
+    function renderStars() {
+      $("starInput").innerHTML = [1, 2, 3, 4, 5].map((n) =>
+        `<button type="button" class="${n <= selectedStars ? "on" : ""}" data-star="${n}" aria-label="${n} star${n > 1 ? "s" : ""}">★</button>`
+      ).join("");
+    }
+    $("starInput").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-star]");
+      if (!btn) return;
+      selectedStars = Number(btn.dataset.star);
+      renderStars();
+    });
+
+    $("reviewForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = $("reviewName").value.trim();
+      const text = $("reviewText").value.trim();
+      const msg = $("reviewMsg");
+      if (!name || !text) return setMsg(msg, "Please enter your name and review.", "error");
+      if (!selectedStars) return setMsg(msg, "Please select a star rating.", "error");
+
+      const saved = JSON.parse(localStorage.getItem("pkstores_reviews") || "[]");
+      saved.unshift({ name, meta: "Customer", text, stars: selectedStars });
+      localStorage.setItem("pkstores_reviews", JSON.stringify(saved));
+
+      setMsg(msg, "Thank you for your feedback!", "success");
+      e.target.reset();
+      selectedStars = 0;
+      renderStars();
+      renderReviews();
+    });
+
+    // ============================================================
+    // Logout
+    // ============================================================
+    $("logoutBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("pkstores_session");
+      window.location.href = "index.html";
+    });
+
+    // ============================================================
+    // Init
+    // ============================================================
+    renderChips();
+    renderProducts();
+    renderStars();
+    renderReviews();
+  </script>
+</body>
+</html>
